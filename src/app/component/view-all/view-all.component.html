@@ -1,0 +1,17 @@
+<input type="text" (input)="searchValue($event)">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>DOB</th>
+        <th colspan="3">Action</th>
+    </tr>
+    <tr *ngFor="let f of finalData$ | async">
+        <td>{{f.id}}</td>
+        <td>{{f.stName}}</td>
+        <td>{{f.dob}}</td>
+        <td><a routerLink="/viewById/{{f.id}}">Dekho</a></td>
+        <td><a routerLink="/view/{{f.id}}">Magik</a></td>
+        <td><a routerLink="/update/{{f.id}}">Update</a></td>
+    </tr>
+</table>

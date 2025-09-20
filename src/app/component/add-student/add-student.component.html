@@ -1,0 +1,97 @@
+<form [formGroup]="fg" (ngSubmit)="addInfo()">
+    <div>
+        <label>Student Name</label>
+        <input type="text" formControlName="stName" placeholder="naam daalo">
+        <div *ngIf="fg.get('stName')?.['invalid'] && (fg.get('stName')?.['dirty'] || fg.get('stName')?.['touched'])">
+            <small *ngIf="fg.get('stName')?.errors?.['required']">
+                Student Name is required.
+            </small>
+            <small *ngIf="fg.get('stName')?.errors?.['pattern']">
+                Student name is invalid.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label>Mobile Number</label>
+        <input type="number" formControlName="mobNo" placeholder="number daalo">
+        <div *ngIf="fg.get('mobNo')?.['invalid'] && (fg.get('mobNo')?.['dirty'] || fg.get('mobNo')?.['touched'])">
+            <small *ngIf="fg.get('mobNo')?.errors?.['required']">
+                Mobile Number is required.
+            </small>
+            <small *ngIf="fg.get('mobNo')?.errors?.['pattern']">
+                Mobile number is invalid.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label>Email</label>
+        <input type="text" formControlName="email" placeholder="mail daalo">
+        <div *ngIf="fg.get('email')?.['invalid'] && (fg.get('email')?.['dirty'] || fg.get('email')?.['touched'])">
+            <small *ngIf="fg.get('email')?.errors?.['required']">
+                Email is required.
+            </small>
+            <small *ngIf="fg.get('email')?.errors?.['pattern']">
+                Email is invalid.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label>Student DOB</label>
+        <input type="text" formControlName="dob" placeholder="janam tarik daalo">
+        <div *ngIf="fg.get('dob')?.['invalid'] && (fg.get('dob')?.['dirty'] || fg.get('dob')?.['touched'])">
+            <small *ngIf="fg.get('dob')?.errors?.['required']">
+                Student DOB is required.
+            </small>
+            <small *ngIf="fg.get('dob')?.errors?.['retVal']">
+                Student DOB is invalid.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label>Start Date</label>
+        <input type="text" formControlName="start" placeholder="start date">
+        <div *ngIf="fg.get('start')?.['invalid'] && (fg.get('start')?.['dirty'] || fg.get('start')?.['touched'])">
+            <small *ngIf="fg.get('start')?.errors?.['required']">
+                Start Date is required.
+            </small>
+            <small *ngIf="fg.get('start')?.errors?.['retVal']">
+                Start Date is invalid.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label>End Date</label>
+        <input type="text" formControlName="end" placeholder="end date">
+        <div *ngIf="fg.get('end')?.['invalid'] && (fg.get('end')?.['dirty'] || fg.get('end')?.['touched'])">
+            <small *ngIf="fg.get('end')?.errors?.['required']">
+                End Date is required.
+            </small>
+            <small *ngIf="fg.get('end')?.errors?.['retVal']">
+                End Date is invalid.
+            </small>
+        </div>
+    </div>
+    
+
+    <div *ngIf="fg?.errors?.['rangeCheck'] && (fg.get('start')?.['touched'] || fg.get('end')?.['touched'])">
+        <small>End Date must be after Start Date.</small>
+    </div>
+    <div>
+        <label>Salary</label>
+        <input type="number" formControlName="salary" placeholder="kitni dehadi">
+        <div *ngIf="fg.get('salary')?.['invalid'] && (fg.get('salary')?.['dirty'] || fg.get('salary')?.['touched'])">
+            <small *ngIf="fg.get('salary')?.errors?.['required']">
+                Salary is required.
+            </small>
+            <small *ngIf="fg.get('salary')?.errors?.['negVal']">
+                Salary cannot be negative.
+            </small>
+        </div>
+    </div>
+    <br>
+    <input type="submit" [disabled]="fg.invalid">
+
+    <div class="suc" *ngIf="successMsg">
+        Insert Hogaya, Badhai!!!
+    </div>
+</form>

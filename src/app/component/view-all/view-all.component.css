@@ -1,0 +1,17 @@
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+table{
+    width: 100%;
+}
+td, th {
+    padding: 8px;
+}
+td{
+    text-align: left;
+    height: 50px;
+}
+th{
+    text-align: center;
+}
