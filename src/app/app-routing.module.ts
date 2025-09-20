@@ -10,7 +10,7 @@ const routes: Routes = [
   {path:'addStudent', component:AddStudentComponent},
   {path:'viewById/:id', component:ViewByIdComponent},
   {path:'view', component:ViewAllComponent},
-  {path:'view/:id', component:ViewAllComponent},
+  {path:'view/:id', component:ViewAllComponent}, //Delete
   {path:'update/:id', component:UpdateStudComponent}
 ];
 
